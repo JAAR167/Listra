@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listra AD - Iglesia Cristiana</title>
+    <style>
+        /* ========================================
+           ESTILOS GENERALES
+           ======================================== */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background-color: #f8f9fa;
+        }
+
+        /* ========================================
+           NAVBAR - BARRA DE NAVEGACIÓN
+           ======================================== */
+        
+        /* Contenedor principal del navbar fijo en la parte superior */
+        .navbar {
+            background: #1a252f;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Contenedor interno del navbar con ancho máximo */
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo de la iglesia */
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Botón para abrir el menú lateral */
+        .menu-btn {
+            background: #8b7355;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: #6d5a43;
+        }
+
+        /* Menú lateral que se despliega desde la derecha */
+        .nav-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.3);
+            flex-direction: column;
+            padding: 3rem 2rem;
+            z-index: 2000;
+        }
+
+        /* Clase activa para mostrar el menú */
+        .nav-menu.active {
+            display: flex;
+        }
+
+        /* Botón para cerrar el menú lateral */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        /* Enlaces del menú lateral */
+        .nav-menu a {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .nav-menu a:hover {
+            background: #f0f0f0;
+            padding-left: 1.5rem;
+        }
+
+        /* Overlay oscuro detrás del menú lateral */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1500;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* ========================================
+           SECCIONES GENERALES
+           ======================================== */
+        
+        /* Espaciado y ancho máximo para todas las secciones */
+        section {
+            padding: 5rem 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Fondo alternado para secciones pares */
+        section:nth-child(even) {
+            background-color: white;
+        }
+
+        /* Títulos principales de cada sección */
+        h1 {
+            color: #1a252f;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: #1a252f;
+            margin-bottom: 2rem;
+            font-size: 2.3rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           SECCIÓN HERO - PÁGINA PRINCIPAL
+           ======================================== */
+        
+        .hero {
+            background: linear-gradient(rgba(26, 37, 47, 0.85), rgba(26, 37, 47, 0.85)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%238b7355" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 40px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========================================
+           MISIÓN Y VISIÓN
+           ======================================== */
+        
+        /* Grid de 2 columnas para misión y visión */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Tarjetas individuales */
+        .card {
+            background: white;
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #8b7355;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        /* ========================================
+           DEPARTAMENTOS/MINISTERIOS
+           ======================================== */
+        
+        /* Grid de 3 columnas para departamentos */
+        .departamentos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        /* Tarjeta individual de departamento */
+        .departamento {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        /* Efecto hover en departamentos */
+        .departamento:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Imagen del departamento */
+        .departamento-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* Contenido del departamento */
+        .departamento-content {
+            padding: 2rem;
+        }
+
+        .departamento h4 {
+            color: #1a252f;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .departamento p {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* ========================================
+           HORARIOS DE SERVICIO
+           ======================================== */
+        
+        /* Grid de 7 columnas para los días de la semana (Lunes a Domingo) */
+        .horarios-container {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 3rem auto 0;
+        }
+
+        /* Tarjeta clickeable de cada día */
+        .dia-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .dia-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .dia-card h4 {
+            color: #8b7355;
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .dia-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* ========================================
+           MODAL - VENTANA EMERGENTE
+           ======================================== */
+        
+        /* Overlay del modal que cubre toda la pantalla */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        /* Contenido central del modal */
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Botón para cerrar el modal */
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+
+        .modal-content h3 {
+            color: #8b7355;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .modal-content p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .modal-content strong {
+            color: #1a252f;
+        }
+
+        /* ========================================
+           NOTICIAS Y EVENTOS
+           ======================================== */
+        
+        /* Grid de 3 columnas para noticias */
+        .noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        /* Tarjeta individual de noticia */
+        .noticia {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .noticia:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Imagen de la noticia */
+        .noticia-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        /* Contenido de texto de la noticia */
+        .noticia-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .noticia-fecha {
+            color: #8b7355;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .noticia h4 {
+            color: #1a252f;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .noticia p {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* ========================================
+           VALORES, LIDERAZGO (GRID 2 COLUMNAS)
+           ======================================== */
+        
+        /* Grid de 2 columnas para secciones informativas */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 1100px;
+            margin: 3rem auto 0;
+        }
+
+        /* Tarjeta de información */
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        /* Imagen del líder */
+        .lider-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid #8b7355;
+        }
+
+        .info-card h3 {
+            color: #8b7355;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .info-card p, .info-card ul {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            text-align: left;
+        }
+
+        .info-card ul {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+
+        .info-card li {
+            margin: 0.8rem 0;
+        }
+
+        /* ========================================
+           RECURSOS BÍBLICOS
+           ======================================== */
+        
+        .recursos-list {
+            max-width: 500px;
+            margin: 3rem auto 0;
+        }
+
+        /* Enlace a recurso externo */
+        .recurso-link {
+            display: block;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #2c3e50;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .recurso-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .recurso-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .recurso-link h4 {
+            color: #8b7355;
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* ========================================
+           CONTACTO
+           ======================================== */
+        
+        /* Grid de 4 columnas para información de contacto */
+        .contacto-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .contacto-item {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+        }
+
+        .contacto-item h4 {
+            color: #8b7355;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .contacto-item p {
+            font-size: 1rem;
+            line-height: 1.7;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ========================================
+           FOOTER - PIE DE PÁGINA
+           ======================================== */
+        
+        footer {
+            background: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 3rem;
+            margin-top: 0;
+        }
+
+        footer p {
+            font-size: 1rem;
+            margin: 0.5rem 0;
+        }
+
+        /* ========================================
+           RESPONSIVE - DISEÑO ADAPTABLE
+           ======================================== */
+        
+        /* Tablets y pantallas medianas */
+        @media (max-width: 1200px) {
+            .departamentos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .horarios-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .noticias-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Móviles y pantallas pequeñas */
+        @media (max-width: 768px) {
+            .nav-menu {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            /* Todas las grids se convierten en una sola columna */
+            .mission-vision,
+            .departamentos-grid,
+            .noticias-grid,
+            .grid-2,
+            .contacto-info {
+                grid-template-columns: 1fr;
+            }
+
+            .horarios-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         BARRA DE NAVEGACIÓN
+         ======================================== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⛪ LISTRA AD</div>
+            <!-- Botón que abre el menú lateral -->
+            <button class="menu-btn" onclick="toggleMenu()">☰ MENÚ</button>
+        </div>
+    </nav>
+
+    <!-- Overlay oscuro que aparece detrás del menú -->
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+    
+    <!-- Menú lateral desplegable -->
+    <div class="nav-menu" id="navMenu">
+        <button class="close-btn" onclick="toggleMenu()">×</button>
+        <!-- Enlaces de navegación a cada sección -->
+        <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+        <a href="#mision-vision" onclick="toggleMenu()">Misión y Visión</a>
+        <a href="#departamentos" onclick="toggleMenu()">Departamentos</a>
+        <a href="#horarios" onclick="toggleMenu()">Horarios de Servicio</a>
+        <a href="#noticias" onclick="toggleMenu()">Noticias y Eventos</a>
+        <a href="#valores" onclick="toggleMenu()">Valores y Creencias</a>
+        <a href="#liderazgo" onclick="toggleMenu()">Liderazgo</a>
+        <a href="#recursos" onclick="toggleMenu()">Recursos Bíblicos</a>
+        <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+    </div>
+
+    <!-- ========================================
+         SECCIÓN HERO - INICIO
+         ======================================== -->
+    <section id="inicio" class="hero">
+        <h1>LISTRA AD</h1>
+        <p>Iglesia Cristiana - Asambleas de Dios</p>
+        <p style="font-size: 1.2rem; font-style: italic;">"Porque donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos." - Mateo 18:20</p>
+    </section>
+
+    <!-- ========================================
+         MISIÓN Y VISIÓN
+         ======================================== -->
+    <section id="mision-vision">
+        <h2>Nuestra Misión y Visión</h2>
+        <div class="mission-vision">
+            <div class="card">
+                <h3>Misión</h3>
+                <p>Proclamar el evangelio de Jesucristo, edificar una comunidad de fe sólida y transformar vidas mediante el poder del Espíritu Santo, sirviendo a nuestra comunidad con amor y excelencia.</p>
+            </div>
+            <div class="card">
+                <h3>Visión</h3>
+                <p>Ser una iglesia que impacta generaciones, formando discípulos comprometidos con Cristo, fortaleciendo familias y extendiendo el Reino de Dios a través de la evangelización y el servicio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MINISTERIOS/DEPARTAMENTOS
+         ======================================== -->
+    <section id="departamentos">
+        <h2>Nuestros Ministerios</h2>
+        <div class="departamentos-grid">
+            <!-- Cada departamento tiene su propia tarjeta con imagen -->
+            <div class="departamento">
+                <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&h=400&fit=crop" alt="Ministerio Infantil" class="departamento-img">
+                <div class="departamento-content">
+                    <h4>Ministerio Infantil</h4>
+                    <p>Enseñanza bíblica adaptada para niños, formando sus valores cristianos desde temprana edad.</p>
+                    <p style="margin-top: 1rem;"><strong>Responsable:</strong> Actualizar nombre</p>
+                </div>
+            </div>
+            <div class="departamento">
+                <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&h=400&fit=crop" alt="Ministerio de Jóvenes" class="departamento-img">
+                <div class="departamento-content">
+                    <h4>Ministerio de Jóvenes</h4>
+                    <p>Espacio para el desarrollo espiritual de adolescentes y jóvenes en un ambiente de comunidad.</p>
+                    <p style="margin-top: 1rem;"><strong>Responsable:</strong> Actualizar nombre</p>
+                </div>
+            </div>
+            <div class="departamento">
+                <img src="https://images.unsplash.com/photo-1522529599102-193c0d76b5b6?w=600&h=400&fit=crop" alt="Ministerio de Matrimonios" class="departamento-img">
+                <div class="departamento-content">
+                    <h4>Ministerio de Matrimonios</h4>
+                    <p>Fortalecimiento de relaciones matrimoniales basadas en principios bíblicos.</p>
+                    <p style="margin-top: 1rem;"><strong>Responsable:</strong> Actualizar nombre</p>
+                </div>
+            </div>
+            <div class="departamento">
+                <img src="https://images.unsplash.com/photo-1510832842230-87253f48d74f?w=600&h=400&fit=crop" alt="Ministerio de Alabanza" class="departamento-img">
+                <div class="departamento-content">
+                    <h4>Ministerio de Alabanza</h4>
+                    <p>Adoración y música que honra a Dios, guiando a la congregación en momentos de culto.</p>
+                    <p style="margin-top: 1rem;"><strong>Responsable:</strong> Actualizar nombre</p>
+                </div>
+            </div>
+            <div class="departamento">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=400&fit=crop" alt="Ministerio de Servicio Social" class="departamento-img">
+                <div class="departamento-content">
+                    <h4>Ministerio de Servicio Social</h4>
+                    <p>Alcance comunitario y apoyo a personas en necesidad, reflejando el amor de Cristo.</p>
+                    <p style="margin-top: 1rem;"><strong>Responsable:</strong> Actualizar nombre</p>
+                </div>
+            </div>
+            <div class="departamento">
+                <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600&h=400&fit=crop" alt="Ministerio de Intercesión" class="departamento-img">
+                <div class="departamento-content">
+                    <h4>Ministerio de Intercesión</h4>
+                    <p>Grupo dedicado a la oración constante por las necesidades de la iglesia y la comunidad.</p>
+                    <p style="margin-top: 1rem;"><strong>Responsable:</strong> Actualizar nombre</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         HORARIOS DE SERVICIO
+         ======================================== -->
+    <section id="horarios">
+        <h2>Horarios de Servicio</h2>
+        <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">Haga clic en cada día para ver los detalles completos</p>
+        <div class="horarios-container">
+            <!-- Cada día es clickeable y abre un modal con información -->
+            <div class="dia-card" onclick="openModal('lunes')">
+                <h4>Lunes</h4>
+                <p>Sin actividades</p>
+            </div>
+            <div class="dia-card" onclick="openModal('martes')">
+                <h4>Martes</h4>
+                <p>Estudio Bíblico</p>
+            </div>
+            <div class="dia-card" onclick="openModal('miercoles')">
+                <h4>Miércoles</h4>
+                <p>Sin actividades</p>
+            </div>
+            <div class="dia-card" onclick="openModal('jueves')">
+                <h4>Jueves</h4>
+                <p>Noche de Oración</p>
+            </div>
+            <div class="dia-card" onclick="openModal('viernes')">
+                <h4>Viernes</h4>
+                <p>Jóvenes</p>
+            </div>
+            <div class="dia-card" onclick="openModal('sabado')">
+                <h4>Sábado</h4>
+                <p>Células en Casas</p>
+            </div>
+            <div class="dia-card" onclick="openModal('domingo')">
+                <h4>Domingo</h4>
+                <p>Culto Principal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MODAL PARA MOSTRAR INFORMACIÓN DE HORARIOS
+         ======================================== -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <!-- El contenido se genera dinámicamente con JavaScript -->
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         NOTICIAS Y EVENTOS
+         ======================================== -->
+    <section id="noticias">
+        <h2>Noticias y Eventos</h2>
+        <div class="noticias-grid">
+            <!-- Cada noticia incluye una imagen, fecha y descripción -->
+            <div class="noticia">
+                <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?w=600&h=400&fit=crop" alt="Conferencia" class="noticia-img">
+                <div class="noticia-content">
+                    <p class="noticia-fecha">15 de Enero, 2026</p>
+                    <h4>Conferencia de Avivamiento</h4>
+                    <p>Tres días de renovación espiritual con invitados especiales y momentos poderosos de adoración.</p>
+                </div>
+            </div>
+            <div class="noticia">
+                <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&h=400&fit=crop" alt="Servicio Comunitario" class="noticia-img">
+                <div class="noticia-content">
+                    <p class="noticia-fecha">20 de Enero, 2026</p>
+                    <h4>Campaña de Servicio Comunitario</h4>
+                    <p>Sirviendo a nuestra comunidad con alimentos y provisiones. Todos están invitados a participar.</p>
+                </div>
+            </div>
+            <div class="noticia">
+                <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=600&h=400&fit=crop" alt="Retiro Matrimonial" class="noticia-img">
+                <div class="noticia-content">
+                    <p class="noticia-fecha">25 de Enero, 2026</p>
+                    <h4>Retiro Matrimonial</h4>
+                    <p>Fin de semana para fortalecer matrimonios con enseñanzas, actividades y momentos de calidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         VALORES Y CREENCIAS
+         ======================================== -->
+    <section id="valores">
+        <h2>Valores y Creencias</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <h3>Nuestros Valores</h3>
+                <ul>
+                    <li>Integridad en todas nuestras acciones</li>
+                    <li>Excelencia en el servicio a Dios</li>
+                    <li>Amor y compasión por las personas</li>
+                    <li>Unidad en la diversidad</li>
+                    <li>Compromiso con la verdad bíblica</li>
+                </ul>
+            </div>
+            <div class="info-card">
+                <h3>Declaración de Fe</h3>
+                <ul>
+                    <li>La inspiración divina de las Escrituras</li>
+                    <li>La Trinidad: Padre, Hijo y Espíritu Santo</li>
+                    <li>La salvación por gracia mediante la fe</li>
+                    <li>El bautismo en agua y en el Espíritu Santo</li>
+                    <li>La segunda venida de Cristo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         LIDERAZGO
+         ======================================== -->
+    <section id="liderazgo">
+        <h2>Nuestro Liderazgo</h2>
+        <div class="grid-2">
+            <div class="info-card">
+                <h3>Pastor Principal</h3>
+                <!-- Imagen del pastor (reemplazar con imagen real) -->
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" alt="Pastor Principal" class="lider-img">
+                <p style="text-align: center;"><strong>Nombre del Pastor</strong></p>
+                <p>Descripción de la trayectoria y ministerio del pastor principal. Años de servicio, visión pastoral y compromiso con la congregación.</p>
+            </div>
+            <div class="info-card">
+                <h3>Concilio de Ancianos</h3>
+                <!-- Imagen del concilio (reemplazar con imagen real) -->
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=400&fit=crop" alt="Concilio de Ancianos" class="lider-img">
+                <p>El concilio de ancianos provee guía espiritual y sabiduría para la dirección de la iglesia, asegurando que todas las decisiones estén alineadas con la Palabra de Dios.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         RECURSOS BÍBLICOS
+         ======================================== -->
+    <section id="recursos">
+        <h2>Recursos Bíblicos</h2>
+        <div class="recursos-list">
+            <!-- Enlace externo a la Biblia Reina Valera 1960 -->
+            <a href="https://www.bible.com/es/bible/149/GEN.1.RVR1960" target="_blank" class="recurso-link">
+                <div class="recurso-icon">📖</div>
+                <h4>Biblia Reina Valera 1960</h4>
+                <p>Acceda a la Palabra de Dios en línea</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         INFORMACIÓN DE CONTACTO
+         ======================================== -->
+    <section id="contacto">
+        <h2>Información de Contacto</h2>
+        <div class="contacto-info">
+            <!-- Información de dirección -->
+            <div class="contacto-item">
+                <h4>Dirección</h4>
+                <p>Calle Principal #123<br>Ciudad, País<br>Código Postal</p>
+            </div>
+            <!-- Información de teléfono -->
+            <div class="contacto-item">
+                <h4>Teléfono</h4>
+                <p>+503 1234-5678<br>+503 8765-4321</p>
+            </div>
+            <!-- Información de correo electrónico -->
+            <div class="contacto-item">
+                <h4>Correo Electrónico</h4>
+                <p>info@listraad.com<br>contacto@listraad.com</p>
+            </div>
+            <!-- Horario de atención -->
+            <div class="contacto-item">
+                <h4>Horario de Oficina</h4>
+                <p>Lunes - Viernes<br>9:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         PIE DE PÁGINA
+         ======================================== -->
+    <footer>
+        <p>&copy; 2026 Listra AD - Asambleas de Dios. Todos los derechos reservados.</p>
+        <p>Diseñado para la gloria de Dios</p>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT - FUNCIONALIDAD INTERACTIVA
+         ======================================== -->
+    <script>
+        /* ========================================
+           DATOS DE HORARIOS
+           Objeto que contiene toda la información
+           detallada de cada día de servicio
+           ======================================== */
+        const horariosData = {
+            lunes: {
+                titulo: 'Lunes - Día de Descanso',
+                hora: 'Sin actividades programadas',
+                tema: 'N/A',
+                actividades: 'Sin actividades',
+                lugar: 'N/A',
+                descripcion: 'Día dedicado al descanso y tiempo personal con Dios.'
+            },
+            martes: {
+                titulo: 'Martes - Estudio Bíblico',
+                hora: '7:00 PM - 8:30 PM',
+                tema: 'Estudio Profundo de la Palabra',
+                actividades: 'Análisis bíblico, grupos de discusión, aplicación práctica',
+                lugar: 'Salón de Usos Múltiples',
+                descripcion: 'Un tiempo dedicado al estudio sistemático de las Escrituras para crecer en conocimiento y entendimiento.'
+            },
+            miercoles: {
+                titulo: 'Miércoles - Día de Descanso',
+                hora: 'Sin actividades programadas',
+                tema: 'N/A',
+                actividades: 'Sin actividades',
+                lugar: 'N/A',
+                descripcion: 'Día dedicado al descanso y tiempo personal con Dios.'
+            },
+            jueves: {
+                titulo: 'Jueves - Noche de Oración',
+                hora: '7:00 PM - 9:00 PM',
+                tema: 'Intercesión y Búsqueda de Dios',
+                actividades: 'Oración colectiva, intercesión, ayuno, ministerio personal',
+                lugar: 'Santuario Principal',
+                descripcion: 'Una noche dedicada a buscar la presencia de Dios a través de la oración ferviente y la adoración.'
+            },
+            viernes: {
+                titulo: 'Viernes - Encuentro Juvenil',
+                hora: '7:30 PM - 9:30 PM',
+                tema: 'Crecimiento y Comunidad Juvenil',
+                actividades: 'Alabanza contemporánea, enseñanza relevante, actividades recreativas',
+                lugar: 'Salón de Jóvenes',
+                descripcion: 'Un espacio diseñado para que los jóvenes crezcan en su fe mientras desarrollan amistades significativas.'
+            },
+            sabado: {
+                titulo: 'Sábado - Células en Casas',
+                hora: '6:00 PM - 8:00 PM',
+                tema: 'Comunión y Edificación Mutua',
+                actividades: 'Estudio bíblico, oración, testimonios, refrigerio',
+                lugar: 'Diversos hogares de la congregación',
+                descripcion: 'Reuniones en casas que fortalecen los lazos de comunidad y permiten un ambiente más íntimo de fellowship.'
+            },
+            domingo: {
+                titulo: 'Domingo - Culto Principal',
+                hora: '10:00 AM - 12:00 PM',
+                tema: 'Predicación y Alabanza',
+                actividades: 'Escuela Dominical (9:00 AM), Servicio de Adoración, Santa Cena',
+                lugar: 'Santuario Principal',
+                descripcion: 'Nuestro servicio principal donde toda la familia se reúne para adorar, aprender y crecer juntos en la fe.'
+            }
+        };
+
+        /* ========================================
+           FUNCIÓN: TOGGLE MENÚ
+           Abre y cierra el menú lateral de navegación
+           También controla el overlay oscuro
+           ======================================== */
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            const overlay = document.getElementById('overlay');
+            // Alterna la clase 'active' para mostrar/ocultar
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        /* ========================================
+           FUNCIÓN: ABRIR MODAL
+           Muestra una ventana emergente con información
+           detallada del día seleccionado
+           ======================================== */
+        function openModal(dia) {
+            const modal = document.getElementById('modal');
+            const modalContent = document.getElementById('modalContent');
+            // Obtiene los datos del día desde el objeto horariosData
+            const data = horariosData[dia];
+            
+            // Genera el HTML dinámicamente con la información
+            modalContent.innerHTML = `
+                <h3>${data.titulo}</h3>
+                <p><strong>Horario:</strong> ${data.hora}</p>
+                <p><strong>Tema:</strong> ${data.tema}</p>
+                <p><strong>Actividades:</strong> ${data.actividades}</p>
+                <p><strong>Lugar:</strong> ${data.lugar}</p>
+                <p style="margin-top: 1.5rem;">${data.descripcion}</p>
+            `;
+            
+            // Muestra el modal agregando la clase 'active'
+            modal.classList.add('active');
+        }
+
+        /* ========================================
+           FUNCIÓN: CERRAR MODAL
+           Cierra la ventana emergente
+           ======================================== */
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            // Remueve la clase 'active' para ocultar el modal
+            modal.classList.remove('active');
+        }
+
+        /* ========================================
+           EVENTO: CERRAR MODAL AL HACER CLIC FUERA
+           Si el usuario hace clic en el fondo oscuro
+           del modal, se cierra automáticamente
+           ======================================== */
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            // Verifica si el clic fue en el overlay del modal
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        /* ========================================
+           NAVEGACIÓN SUAVE
+           Hace que los enlaces del menú naveguen
+           suavemente a cada sección en lugar de saltar
+           ======================================== */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault(); // Previene el comportamiento por defecto
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    // Desplazamiento suave a la sección
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
